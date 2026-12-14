@@ -9,7 +9,7 @@ This folder is almost empty right now. **That's how it should be** — it fills 
 ## Start here
 
 1. **Tell your AI:** *"Read through my brain and tell me what's here and what is still empty."*
-2. **Open [`TOPICS.md`](TOPICS.md)** — nine topics your brain wants to know about you. Start with the first two.
+2. **Open [`TOPICS.md`](TOPICS.md)** — nine topics your brain wants to know about you. Start with the four things listed at the top of that file.
 3. **Open [`HOW-TO-USE.md`](HOW-TO-USE.md)** — ready-made sentences you can copy straight in. Including questions you ask your brain yourself, once something has built up in it.
 
 **One habit that holds it all together:**

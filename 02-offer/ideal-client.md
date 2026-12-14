@@ -4,6 +4,8 @@
 
 The clients who bring you the most joy and also the most money. And — just as important — the ones you don't want to work with any more.
 
+If you have several client segments, describe each one separately. If there are many, start with the two most important.
+
 **What goes here:** who they are and what they do · what's wrong, in their own words · why they come to you in particular · **who you don't want to work with, and how you recognise them** · typical objections and doubts before they buy
 
 ---

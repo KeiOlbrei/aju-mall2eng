@@ -4,7 +4,7 @@ You don't have to fill all of this in at once. **You don't even have to fill it 
 
 Here are the topics. Each one says what you could give the AI: links, files, screenshots — or just talk and let the AI write.
 
-**Start with the first two.** After that it's up to you, at your own pace — all at once in one afternoon, or a little every day. In practice, the rest fills up during the week anyway, as you work.
+**Start with four things:** your goal (1), your clients (2), how your business works today, meaning the tools you use and where information lives (5, "And where information reaches you"), and which repeating task you would hand to AI first (`03-processes/what-repeats.md`). If any of it is already written down somewhere, give that file or link. After that it's up to you, at your own pace — all at once in one afternoon, or a little every day. In practice, the rest fills up during the week anyway, as you work.
 
 ---
 
@@ -21,6 +21,8 @@ Where you want to be a year from now, and what this month's goal is. And your nu
 ## 2. Your ideal client
 
 → `02-offer/ideal-client.md`
+
+If you have one clear ideal client, describe them. If you have several client segments, describe the segments, and if there are many, start with the two most important.
 
 Describe the clients who bring you the most joy and also the most money. And — just as important — the ones you no longer want to work with.
 
@@ -60,7 +62,7 @@ What happens when a client says yes — step by step, until the work is done. An
 
 ### And where information reaches you
 
-The other half of the same question, and nobody asks it of themselves. **Where does information about your business actually come into being?**
+The other half of the same question, and nobody asks it of themselves. **Which tools do you use, and where does information about your business actually come into being?**
 
 Calls and meetings. Email. LinkedIn messages. Messenger. Invoices. CRM software. Notes on your phone.
 
