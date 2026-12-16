@@ -6,6 +6,8 @@ Each skill has its own folder here:
 
 ```
 skills/
+  dashboard-building/
+    SKILL.md
   risk-assessment/
     SKILL.md
 ```

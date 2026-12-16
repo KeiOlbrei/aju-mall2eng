@@ -72,6 +72,7 @@ A skill is an instruction for one piece of repeated work: when it kicks in, what
 | Skill | When to use |
 |---|---|
 | [`risk-assessment`](skills/risk-assessment/SKILL.md) | When I say "do a risk assessment", "assess the risks", "can this tool be used with client data", or when I start using a new tool, connector or agent |
+| [`dashboard-building`](skills/dashboard-building/SKILL.md) | When I say "make a dashboard", "make a page that shows …", "update the dashboard", or when you are about to build a page or artifact with real data. Skill into the brain first, information from the sources, no database on Claude's servers — anything to remember goes into my Drive |
 
 **When we make a new skill**, put it in the folder `skills/<name>/SKILL.md` and add one row to this table. See [`skills/README.md`](skills/README.md).
 
