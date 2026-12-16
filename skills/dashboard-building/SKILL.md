@@ -1,6 +1,6 @@
 ---
 name: dashboard-building
-description: Build or update a dashboard or any other page that shows data (an artifact, a tracker, an overview, a table as a page). Use whenever the user says "make a dashboard", "make a page that shows …", "make an overview of …", "update the dashboard", "update the page", "track the status of …", or when you are about to build an artifact with real data in it. First a skill goes into the brain, then the page. No database is created on Claude's servers; anything that has to be remembered goes into the user's own document storage (Google Drive, OneDrive or similar).
+description: Build or update a dashboard or any other page that shows data (an artifact, a tracker, an overview, a table as a page). Use whenever the user says "make a dashboard", "make a page that shows …", "make an overview of …", "update the dashboard", "update the page", "track the status of …", or when you are about to build an artifact with real data in it. First the page is built and improved until the user likes it; then a skill goes into the brain, and from then on the page is updated from it. No database is created on Claude's servers; anything that has to be remembered goes into the user's own document storage (Google Drive, OneDrive or similar).
 ---
 
 # Dashboard building skill
@@ -12,10 +12,11 @@ built this way.
 
 ## Three rules
 
-1. **First the skill, then the page.** Before you build a page, write a skill into the brain:
-   `skills/<page-name>/SKILL.md`. It says where the information comes from and how the page is
-   made. The page is the skill's output, not a thing of its own. Without the skill, the next chat,
-   another AI or a morning automation won't know how to update the page.
+1. **First the page, then the skill.** Build the page, show it to the user and improve it until
+   they like it. Only then write a skill into the brain: `skills/<page-name>/SKILL.md`, with
+   everything you agreed and where the information comes from. From then on the page is made only
+   from the skill. Without the skill, the next chat, another AI or a morning automation won't know
+   how to update the page.
 2. **Information is taken from the sources every time.** Calendar, mailbox, bank, call
    transcripts, brain files, spreadsheets: the skill says which sources, and they are read again on
    every update. Don't type data into the page by hand or from memory.
@@ -43,12 +44,31 @@ Look through the brain first and don't ask what is already there.
   ask for permission.
 - **How often to update?** By hand in a chat ("update the dashboard") or also automatically every day.
 
-### 2. Write the page's skill into the brain
+### 2. Build the page
 
-File `skills/<page-name>/SKILL.md`. It contains:
+- The page is one HTML file. **The data is inside the page** in one block
+  `<script type="application/json" id="data">[ … ]</script>`, and the page draws itself from it.
+  The page code itself doesn't keep or save data anywhere.
+- Take the data from the sources, not from memory. If something is missing, leave it empty and say
+  where it should come from.
+- If others see the page, don't show them what they don't need to see. For example first names
+  only by default, with a button for full names.
+- Publish the page and show it to the user.
+
+### 3. Improve it until the user likes it
+
+Ask what to add or remove. Make the changes and **publish to the same address**, not as a new
+link. Repeat until the user says the page is right. Only then the next step.
+
+### 4. Write the page's skill into the brain
+
+Once the page is right, write everything you agreed into the skill. File
+`skills/<page-name>/SKILL.md`. It contains:
 
 - **description:** when to use the skill (what the user says: "update …", "who is …").
-- **Where things are:** the page address, where the data is kept (folder and file name), the page template.
+- **Where things are:** the page address (every publish goes to the same address), where the data
+  is kept (folder and file name), the page template.
+- **What is on the page:** sections, order, design, what others must not see.
 - **Sources and what they mean.** For each source: where exactly to read and what it means. For
   example: "a payment in the bank whose reference has the invoice number → the invoice is paid";
   "a call titled Start → the person started that day". Also write what a source does **not** prove.
@@ -61,25 +81,16 @@ File `skills/<page-name>/SKILL.md`. It contains:
   deleting files).
 
 Add the skill to the brain's `AGENTS.md` skills table (one row: name and when to use it), so every AI finds it.
-Show the skill to the user before you build the page.
+Also save the page **template** in the brain (the same file with an empty data block `[]`), for
+example `pages/<page-name>.html`. The finished page with real data **does not go into the brain** if
+it contains personal data.
 
-### 3. Build the page
+Show the skill to the user. From now on "update the dashboard" is enough.
 
-- The page is one HTML file. **The data is inside the page** in one block
-  `<script type="application/json" id="data">[ … ]</script>`, and the page draws itself from it.
-  The page code itself doesn't keep or save data anywhere.
-- The **template** (the same file with an empty data block `[]`) lives in the brain, for example
-  `pages/<page-name>.html`. The finished page with real data **does not go into the brain** if it
-  contains personal data.
-- Publish the page and **always use the same address**. When you update, publish to the same
-  address, not as a new link. Write the address into the page's skill.
-- If others see the page, don't show them what they don't need to see. For example first names
-  only by default, with a button for full names.
+### 5. Check
 
-### 4. Check
-
-Open the finished page and check that all rows are there and the numbers match the sources. Tell the
-user what you checked and what you couldn't check.
+Test the skill: update the page using only the skill. Open the page and check that all rows are
+there and the numbers match the sources. Tell the user what you checked and what you couldn't check.
 
 ## Keeping data in document storage
 
@@ -101,7 +112,7 @@ available to the task, and that the first run will show whether they work.
 
 ## Don't
 
-- Don't build the page before the skill is in the brain.
+- Don't write the skill before the user is happy with the page. After that, don't update the page around the skill.
 - Don't use the artifact database or any other storage on Claude's servers.
 - Don't make up data. If a source doesn't say it clearly, leave the cell empty.
 - Don't publish every update as a new link.
